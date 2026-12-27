@@ -12,6 +12,12 @@
     box-sizing: border-box;
   }
 
+  :root {
+    --accent: #6c8aff;
+    --accent2: #a855f7;
+    --overlay-darkness: 0.58;
+  }
+
   html, body {
     width: 100%;
     height: 100%;
@@ -21,16 +27,12 @@
     color: #ffffff;
     -webkit-font-smoothing: antialiased;
     user-select: none;
-    -webkit-user-select: none;
   }
 
   /* ---------- СЛАЙДШОУ (БАЗОВЫЙ ФОН + KEN BURNS) ---------- */
   #bg-container {
     position: fixed;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
+    inset: 0;
     z-index: 0;
     overflow: hidden;
     background: #0a0a0f;
@@ -38,38 +40,30 @@
 
   .bg-slide {
     position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
+    inset: 0;
     background-size: cover;
     background-position: center;
     opacity: 0;
-    -webkit-transform: scale(1.0);
-    transform: scale(1.0);
-    -webkit-transition: opacity 1.6s ease-in-out, -webkit-transform 12s linear;
-    transition: opacity 1.6s ease-in-out, transform 12s linear;
+    transform: scale(1);
+    transition: opacity 1.6s ease-in-out, transform 13s linear;
     will-change: opacity, transform;
   }
 
   .bg-slide.active {
     opacity: 1;
-    -webkit-transform: scale(1.07);
     transform: scale(1.07);
   }
 
   /* ---------- ПРЯМОЕ ВИДЕО (WebM / MP4) ---------- */
   #bg-video {
     position: fixed;
-    top: 0;
-    left: 0;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
     z-index: 1;
     opacity: 0;
     pointer-events: none;
-    -webkit-transition: opacity 1.2s ease;
     transition: opacity 1.2s ease;
   }
 
@@ -80,15 +74,11 @@
   /* ---------- YOUTUBE (ПОЯВЛЯЕТСЯ ТОЛЬКО ПОСЛЕ РЕАЛЬНОГО СТАРТА) ---------- */
   .youtube-container {
     position: fixed;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
+    inset: 0;
     overflow: hidden;
     z-index: 2;
     opacity: 0;
     pointer-events: none;
-    -webkit-transition: opacity 1.4s ease;
     transition: opacity 1.4s ease;
   }
 
@@ -104,43 +94,42 @@
     height: 120.4vh;
     min-width: 100vw;
     min-height: 67.5vw;
-    -webkit-transform: translate(-50%, -50%);
     transform: translate(-50%, -50%);
     border: 0;
     pointer-events: none;
   }
 
-  /* ---------- ЗАТЕМНЕНИЕ, ВИНЬЕТКА И АТМОСФЕРНОЕ СВЕЧЕНИЕ ---------- */
+  /* ---------- ЗАТЕМНЕНИЕ, ВИНЬЕТКА И ЧАСТИЦЫ ---------- */
   .bg-overlay {
     position: fixed;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
+    inset: 0;
     z-index: 3;
-    background: rgba(8, 8, 14, 0.6);
-    background: rgba(8, 8, 14, var(--overlay-darkness, 0.6));
+    background: rgba(8, 8, 14, var(--overlay-darkness));
   }
 
   .bg-vignette {
     position: fixed;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
+    inset: 0;
     z-index: 4;
     pointer-events: none;
     background:
-      radial-gradient(ellipse at 50% 45%, rgba(108, 138, 255, 0.08) 0%, rgba(10, 10, 15, 0) 55%),
-      radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 42%, rgba(5, 5, 10, 0.78) 100%);
+      radial-gradient(ellipse at 50% 44%, rgba(108, 138, 255, 0.1) 0%, rgba(10, 10, 15, 0) 56%),
+      radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 40%, rgba(5, 5, 10, 0.8) 100%);
   }
 
-  /* ---------- ВЕРХНЯЯ ЛЕВАЯ ПАНЕЛЬ (СТАТУС + МУЗЫКА) ---------- */
+  #particles-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+  }
+
+  /* ---------- ВЕРХНЯЯ ЛЕВАЯ ПАНЕЛЬ (СТАТУС + ТАЙМЕР + МУЗЫКА + ID) ---------- */
   .top-left-panel {
     position: fixed;
     top: 24px;
     left: 28px;
-    z-index: 6;
+    z-index: 7;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -150,48 +139,62 @@
   .live-badge {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 9px;
     padding: 6px 12px;
     border-radius: 6px;
-    background: rgba(10, 11, 18, 0.78);
+    background: rgba(10, 11, 18, 0.82);
     border: 1px solid rgba(255, 255, 255, 0.09);
     font-family: Consolas, Monaco, monospace;
     font-size: 10px;
     letter-spacing: 1.2px;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.8);
+    color: rgba(255, 255, 255, 0.84);
   }
 
   .live-dot {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: #6c8aff;
-    background: var(--accent, #6c8aff);
-    box-shadow: 0 0 8px #6c8aff;
-    box-shadow: 0 0 8px var(--accent, #6c8aff);
-    -webkit-animation: pulseDot 1.8s ease-in-out infinite;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
     animation: pulseDot 1.8s ease-in-out infinite;
   }
 
   body.is-ready .live-dot {
     background: #4ade80;
     box-shadow: 0 0 10px #22c55e;
-    -webkit-animation: none;
     animation: none;
+  }
+
+  .live-sep {
+    width: 1px;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.16);
+  }
+
+  #load-timer {
+    color: rgba(255, 255, 255, 0.56);
+    letter-spacing: 0.8px;
   }
 
   .music-badge {
     display: none;
     align-items: center;
-    gap: 8px;
-    padding: 5px 10px;
+    gap: 9px;
+    padding: 5px 11px;
     border-radius: 6px;
-    background: rgba(10, 11, 18, 0.65);
-    border: 1px solid rgba(255, 255, 255, 0.07);
-    font-size: 10px;
-    color: rgba(255, 255, 255, 0.62);
-    letter-spacing: 0.4px;
+    background: rgba(10, 11, 18, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.75);
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    transition: border-color 0.25s ease, background 0.25s ease;
+  }
+
+  .music-badge:hover {
+    border-color: rgba(108, 138, 255, 0.45);
+    background: rgba(16, 18, 30, 0.88);
   }
 
   .music-badge.active {
@@ -202,7 +205,7 @@
     display: inline-flex;
     align-items: flex-end;
     gap: 2px;
-    height: 10px;
+    height: 11px;
   }
 
   .eq-bars span {
@@ -210,203 +213,62 @@
     width: 2px;
     height: 4px;
     border-radius: 1px;
-    background: #6c8aff;
-    background: var(--accent, #6c8aff);
-    -webkit-animation: eqBounce 1.1s ease-in-out infinite;
+    background: var(--accent);
     animation: eqBounce 1.1s ease-in-out infinite;
   }
 
   .eq-bars span:nth-child(2) {
-    -webkit-animation-delay: 0.25s;
     animation-delay: 0.25s;
-    background: #a855f7;
-    background: var(--accent2, #a855f7);
+    background: var(--accent2);
   }
 
   .eq-bars span:nth-child(3) {
-    -webkit-animation-delay: 0.5s;
     animation-delay: 0.5s;
   }
 
-  @-webkit-keyframes pulseDot {
-    0%, 100% { opacity: 1; -webkit-transform: scale(1); }
-    50%      { opacity: 0.4; -webkit-transform: scale(0.8); }
+  .player-badge {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: rgba(10, 11, 18, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    font-family: Consolas, Monaco, monospace;
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 0.5px;
   }
+
+  .player-badge.active {
+    display: inline-flex;
+  }
+
+  .player-badge strong {
+    color: rgba(255, 255, 255, 0.78);
+    font-weight: 500;
+  }
+
   @keyframes pulseDot {
     0%, 100% { opacity: 1; transform: scale(1); }
     50%      { opacity: 0.4; transform: scale(0.8); }
   }
 
-  @-webkit-keyframes eqBounce {
-    0%, 100% { height: 3px; }
-    50%      { height: 10px; }
-  }
   @keyframes eqBounce {
     0%, 100% { height: 3px; }
-    50%      { height: 10px; }
+    50%      { height: 11px; }
   }
 
-  /* ---------- ЦЕНТРАЛЬНЫЙ КОНТЕНТ ---------- */
-  .content {
-    position: relative;
-    z-index: 5;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    height: 100vh;
-    text-align: center;
-    padding: 40px 40px 90px;
-  }
-
-  .server-name {
-    font-size: 40px;
-    font-size: clamp(26px, 4.2vw, 52px);
-    font-weight: 700;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    color: #ffffff;
-    text-shadow: 0 4px 28px rgba(0, 0, 0, 0.85), 0 0 36px rgba(108, 138, 255, 0.25);
-    margin-bottom: 12px;
-  }
-
-  .title-divider {
-    width: 90px;
-    height: 2px;
-    margin-bottom: 14px;
-    border-radius: 2px;
-    background: linear-gradient(90deg, transparent, #6c8aff, #a855f7, transparent);
-    background: linear-gradient(90deg, transparent, var(--accent, #6c8aff), var(--accent2, #a855f7), transparent);
-    opacity: 0.85;
-  }
-
-  .map-name {
-    font-size: 17px;
-    font-size: clamp(13px, 1.8vw, 19px);
-    font-weight: 400;
-    color: rgba(255, 255, 255, 0.72);
-    letter-spacing: 1.5px;
-    min-height: 24px;
-    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
-  }
-
-  /* ---------- ЭТАПЫ ЗАГРУЗКИ ---------- */
-  .stages {
-    display: flex;
-    gap: 6px;
-    margin-top: 22px;
-    flex-wrap: wrap;
-    justify-content: center;
-    max-width: 680px;
-  }
-
-  .stage {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 4px 10px;
-    border-radius: 4px;
-    background: rgba(12, 13, 22, 0.55);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    font-size: 9px;
-    font-weight: 500;
-    letter-spacing: 0.8px;
-    text-transform: uppercase;
-    opacity: 0.32;
-    -webkit-transition: opacity 0.35s ease, background 0.35s ease, border-color 0.35s ease;
-    transition: opacity 0.35s ease, background 0.35s ease, border-color 0.35s ease;
-  }
-
-  .stage .dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.35);
-    -webkit-transition: background 0.3s ease, box-shadow 0.3s ease;
-    transition: background 0.3s ease, box-shadow 0.3s ease;
-  }
-
-  .stage.active {
-    opacity: 1;
-    background: rgba(20, 24, 42, 0.85);
-    border-color: rgba(108, 138, 255, 0.45);
-  }
-
-  .stage.active .dot {
-    background: #6c8aff;
-    background: var(--accent, #6c8aff);
-    box-shadow: 0 0 8px #6c8aff;
-    box-shadow: 0 0 8px var(--accent, #6c8aff);
-  }
-
-  .stage.done {
-    opacity: 0.62;
-    border-color: rgba(74, 222, 128, 0.2);
-  }
-
-  .stage.done .dot {
-    background: #4ade80;
-    box-shadow: 0 0 6px rgba(74, 222, 128, 0.5);
-  }
-
-  body.is-ready .stage.active {
-    border-color: rgba(74, 222, 128, 0.5);
-  }
-
-  body.is-ready .stage.active .dot {
-    background: #4ade80;
-    box-shadow: 0 0 8px #22c55e;
-  }
-
-  /* ---------- СТАТУС-СТРОКА ---------- */
-  .status-text {
-    margin-top: 16px;
-    font-family: Consolas, Monaco, monospace;
-    font-size: 12px;
-    font-size: clamp(11px, 1.25vw, 13px);
-    color: rgba(255, 255, 255, 0.6);
-    max-width: 720px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9);
-  }
-
-  .dots::after {
-    content: '';
-    -webkit-animation: dots 1.5s steps(4, end) infinite;
-    animation: dots 1.5s steps(4, end) infinite;
-  }
-
-  body.is-ready .dots {
-    display: none;
-  }
-
-  @-webkit-keyframes dots {
-    0%   { content: ''; }
-    25%  { content: '.'; }
-    50%  { content: '..'; }
-    75%  { content: '...'; }
-    100% { content: ''; }
-  }
-  @keyframes dots {
-    0%   { content: ''; }
-    25%  { content: '.'; }
-    50%  { content: '..'; }
-    75%  { content: '...'; }
-    100% { content: ''; }
-  }
-
-  /* ---------- ПАНЕЛЬ DISCORD (БЕЗ ТЯЖЁЛОГО BLUR) ---------- */
+  /* ---------- ПРАВАЯ ПАНЕЛЬ (DISCORD + ПАМЯТКА) ---------- */
   .info-panel {
     position: fixed;
     top: 24px;
     right: 28px;
-    z-index: 6;
+    z-index: 7;
     display: flex;
     flex-direction: column;
     gap: 10px;
-    width: 174px;
+    width: 192px;
   }
 
   .info-card {
@@ -426,8 +288,7 @@
     left: 0;
     right: 0;
     height: 2px;
-    background: linear-gradient(90deg, #6c8aff, #a855f7);
-    background: linear-gradient(90deg, var(--accent, #6c8aff), var(--accent2, #a855f7));
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
   }
 
   .info-card-label {
@@ -436,20 +297,19 @@
     text-transform: uppercase;
     letter-spacing: 1.4px;
     color: rgba(255, 255, 255, 0.48);
-    margin-bottom: 5px;
+    margin-bottom: 6px;
   }
 
   .info-card-content {
     font-family: Consolas, Monaco, monospace;
     font-size: 11px;
     font-weight: 500;
-    color: #93abff;
+    color: #9bb1ff;
     word-break: break-all;
   }
 
   .info-card-content a {
-    color: #93abff;
-    color: var(--accent, #93abff);
+    color: #9bb1ff;
     text-decoration: none;
   }
 
@@ -468,33 +328,218 @@
     border-radius: 2px;
   }
 
-  /* ---------- НИЖНЯЯ ЗОНА: ПОДСКАЗКИ + ПРОГРЕСС-БАР ---------- */
+  .rules-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .rules-list li {
+    position: relative;
+    padding-left: 11px;
+    font-size: 10.5px;
+    line-height: 1.38;
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  .rules-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 5px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 6px var(--accent);
+  }
+
+  /* ---------- ЦЕНТРАЛЬНЫЙ КОНТЕНТ ---------- */
+  .content {
+    position: relative;
+    z-index: 6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    text-align: center;
+    padding: 40px 40px 104px;
+  }
+
+  .server-name {
+    font-size: clamp(26px, 4.3vw, 54px);
+    font-weight: 700;
+    letter-spacing: 4.5px;
+    text-transform: uppercase;
+    color: #ffffff;
+    text-shadow: 0 4px 28px rgba(0, 0, 0, 0.88), 0 0 38px rgba(108, 138, 255, 0.28);
+    margin-bottom: 12px;
+  }
+
+  .title-divider {
+    width: 110px;
+    height: 2px;
+    margin-bottom: 14px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), var(--accent2), transparent);
+    opacity: 0.9;
+  }
+
+  .map-name {
+    font-size: clamp(13px, 1.8vw, 19px);
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.76);
+    letter-spacing: 1.4px;
+    min-height: 24px;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+  }
+
+  /* ---------- ЭТАПЫ ЗАГРУЗКИ ---------- */
+  .stages {
+    display: flex;
+    gap: 6px;
+    margin-top: 22px;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 700px;
+  }
+
+  .stage {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    background: rgba(12, 13, 22, 0.58);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    opacity: 0.34;
+    transition: opacity 0.35s ease, background 0.35s ease, border-color 0.35s ease;
+  }
+
+  .stage .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.35);
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .stage.active {
+    opacity: 1;
+    background: rgba(20, 24, 42, 0.88);
+    border-color: rgba(108, 138, 255, 0.5);
+  }
+
+  .stage.active .dot {
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+  }
+
+  .stage.done {
+    opacity: 0.65;
+    border-color: rgba(74, 222, 128, 0.22);
+  }
+
+  .stage.done .dot {
+    background: #4ade80;
+    box-shadow: 0 0 6px rgba(74, 222, 128, 0.5);
+  }
+
+  body.is-ready .stage.active {
+    border-color: rgba(74, 222, 128, 0.55);
+  }
+
+  body.is-ready .stage.active .dot {
+    background: #4ade80;
+    box-shadow: 0 0 8px #22c55e;
+  }
+
+  /* ---------- СТАТУС-СТРОКА ---------- */
+  .status-text {
+    margin-top: 16px;
+    font-family: Consolas, Monaco, monospace;
+    font-size: clamp(11px, 1.25vw, 13px);
+    color: rgba(255, 255, 255, 0.62);
+    max-width: 720px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9);
+  }
+
+  .dots::after {
+    content: '';
+    animation: dots 1.5s steps(4, end) infinite;
+  }
+
+  body.is-ready .dots {
+    display: none;
+  }
+
+  @keyframes dots {
+    0%   { content: ''; }
+    25%  { content: '.'; }
+    50%  { content: '..'; }
+    75%  { content: '...'; }
+    100% { content: ''; }
+  }
+
+  /* ---------- НИЖНЯЯ ЗОНА: СОВЕТЫ/ШУТКИ + ПРОГРЕСС-БАР ---------- */
   .progress-wrapper {
     position: fixed;
     bottom: 0;
     left: 0;
     right: 0;
-    z-index: 6;
-    padding: 20px 44px 32px;
-    background: linear-gradient(to top, rgba(6, 6, 12, 0.85) 0%, rgba(6, 6, 12, 0) 100%);
+    z-index: 7;
+    padding: 28px 44px 32px;
+    background: linear-gradient(to top, rgba(6, 6, 12, 0.9) 0%, rgba(6, 6, 12, 0) 100%);
   }
 
   .tip-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 0 auto 16px;
+    max-width: 880px;
+    min-height: 22px;
+    font-size: 12.5px;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.72);
     text-align: center;
-    font-size: 12px;
-    font-weight: 400;
-    color: rgba(255, 255, 255, 0.56);
-    letter-spacing: 0.4px;
-    margin-bottom: 16px;
-    min-height: 18px;
     opacity: 1;
-    -webkit-transition: opacity 0.45s ease;
-    transition: opacity 0.45s ease;
+    transform: translateY(0);
+    transition: opacity 0.4s ease, transform 0.4s ease;
   }
 
   .tip-bar.is-fading {
     opacity: 0;
+    transform: translateY(4px);
   }
+
+  .tip-tag {
+    flex-shrink: 0;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    border: 1px solid currentColor;
+  }
+
+  .tip-tag.tag-tip    { color: #8da6ff; background: rgba(108, 138, 255, 0.14); }
+  .tip-tag.tag-rule   { color: #f87171; background: rgba(248, 113, 113, 0.14); }
+  .tip-tag.tag-radio  { color: #c084fc; background: rgba(168, 85, 247, 0.16); }
+  .tip-tag.tag-fact   { color: #38bdf8; background: rgba(56, 189, 248, 0.14); }
+  .tip-tag.tag-joke   { color: #fbbf24; background: rgba(251, 191, 36, 0.14); }
 
   .progress-label {
     display: flex;
@@ -534,7 +579,6 @@
     height: 4px;
     background: rgba(255, 255, 255, 0.09);
     border-radius: 4px;
-    overflow: visible;
   }
 
   .progress-fill {
@@ -542,26 +586,46 @@
     height: 100%;
     width: 0%;
     border-radius: 4px;
-    background: linear-gradient(90deg, #6c8aff, #a855f7);
-    background: linear-gradient(90deg, var(--accent, #6c8aff), var(--accent2, #a855f7));
-    -webkit-transition: width 0.35s ease-out;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
     transition: width 0.35s ease-out;
-    box-shadow: 0 0 14px rgba(108, 138, 255, 0.65);
+    box-shadow: 0 0 14px rgba(108, 138, 255, 0.68);
+  }
+
+  .progress-shimmer {
+    position: absolute;
+    inset: 0;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .progress-shimmer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 38%;
+    left: -40%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+    animation: barShimmer 2.2s ease-in-out infinite;
+  }
+
+  body.is-ready .progress-shimmer::before {
+    animation: none;
+    opacity: 0;
   }
 
   .progress-fill::after {
     content: '';
     position: absolute;
-    right: -2px;
+    right: -3px;
     top: 50%;
     width: 8px;
     height: 8px;
     margin-top: -4px;
     border-radius: 50%;
     background: #ffffff;
-    box-shadow: 0 0 10px #a855f7, 0 0 18px #6c8aff;
+    box-shadow: 0 0 10px var(--accent2), 0 0 18px var(--accent);
     opacity: 0;
-    -webkit-transition: opacity 0.25s ease;
     transition: opacity 0.25s ease;
   }
 
@@ -571,11 +635,16 @@
 
   body.is-ready .progress-fill {
     background: linear-gradient(90deg, #22c55e, #4ade80);
-    box-shadow: 0 0 16px rgba(34, 197, 94, 0.7);
+    box-shadow: 0 0 16px rgba(34, 197, 94, 0.72);
   }
 
   body.is-ready .progress-fill::after {
     box-shadow: 0 0 12px #4ade80, 0 0 20px #22c55e;
+  }
+
+  @keyframes barShimmer {
+    0%   { left: -40%; }
+    100% { left: 115%; }
   }
 
   audio {
@@ -594,29 +663,41 @@
 
 <div class="bg-overlay"></div>
 <div class="bg-vignette"></div>
+<canvas id="particles-canvas"></canvas>
 
-<!-- ЛЕВЫЙ ВЕРХНИЙ УГОЛ: СТАТУС И АУДИО -->
+<!-- ЛЕВЫЙ ВЕРХНИЙ УГОЛ: СТАТУС, ТАЙМЕР, МУЗЫКА, STEAMID -->
 <div class="top-left-panel">
   <div class="live-badge">
     <span class="live-dot"></span>
     <span id="live-badge-text">ПОДКЛЮЧЕНИЕ</span>
+    <span class="live-sep"></span>
+    <span id="load-timer">00:00</span>
   </div>
-  <div class="music-badge" id="music-badge">
+  <div class="music-badge" id="music-badge" title="Клик — следующий трек">
     <span class="eq-bars"><span></span><span></span><span></span></span>
     <span id="music-label">Аудиопоток</span>
   </div>
+  <div class="player-badge" id="player-badge">
+    <span>БОЕЦ</span>
+    <strong id="player-id-text"></strong>
+  </div>
 </div>
 
-<!-- ПРАВЫЙ ВЕРХНИЙ УГОЛ: DISCORD -->
+<!-- ПРАВЫЙ ВЕРХНИЙ УГОЛ: DISCORD + ПАМЯТКА -->
 <div class="info-panel">
   <div class="info-card">
     <div class="info-card-label">Discord</div>
     <div class="info-card-content">
-      <a id="discord-link" href="https://discord.gg/9tn6QVEeHW" target="_blank">discord.gg/9tn6QVEeHW</a>
+      <a href="https://discord.gg/9tn6QVEeHW" target="_blank">discord.gg/9tn6QVEeHW</a>
     </div>
     <div class="qr-wrap">
-      <img class="qr-code" id="discord-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https%3A%2F%2Fdiscord.gg%2F9tn6QVEeHW&bgcolor=ffffff&color=0a0a0f" alt="Discord QR">
+      <img class="qr-code" src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https%3A%2F%2Fdiscord.gg%2F9tn6QVEeHW&bgcolor=ffffff&color=0a0a0f" alt="Discord QR">
     </div>
+  </div>
+
+  <div class="info-card" id="rules-card">
+    <div class="info-card-label">Памятка бойца</div>
+    <ul class="rules-list" id="rules-list"></ul>
   </div>
 </div>
 
@@ -629,41 +710,58 @@
   <div class="status-text"><span id="status-line">Подключение к серверу</span><span class="dots"></span></div>
 </div>
 
-<!-- НИЗ: ПОДСКАЗКА И ПРОГРЕСС-БАР -->
+<!-- НИЗ: ПОДСКАЗКИ И ПРОГРЕСС-БАР -->
 <div class="progress-wrapper">
-  <div class="tip-bar" id="tip-bar"></div>
+  <div class="tip-bar" id="tip-bar">
+    <span class="tip-tag" id="tip-tag"></span>
+    <span id="tip-text"></span>
+  </div>
   <div class="progress-label">
     <span id="progress-percent">0%</span>
     <span id="progress-file"></span>
     <span id="progress-files"></span>
   </div>
   <div class="progress-track">
-    <div class="progress-fill" id="progress-fill"></div>
+    <div class="progress-fill" id="progress-fill">
+      <div class="progress-shimmer"></div>
+    </div>
   </div>
 </div>
 
-<audio id="bg-music" loop></audio>
+<audio id="bg-music"></audio>
 
 <script>
 /* ============================================================
    НАСТРОЙКИ — РЕДАКТИРУЙ ЗДЕСЬ
    ============================================================ */
-var CONFIG = {
+const CONFIG = {
   serverName: "QUASAR | CONVERGENCE",
-  forceServerName: false, // true = всегда показывать serverName из CONFIG вместо hostname сервера
+  forceServerName: false, // true = всегда показывать serverName из CONFIG вместо hostname
 
-  musicUrl: "https://audio.jukehost.co.uk/59f08eb2-40b0-11f1-a012-fa163edb0845",
-  musicLabel: "QUASAR OST",
-  musicVolume: 0.04,
+  // Плейлист (при каждом заходе стартует случайный трек)
+  playlist: [
+    {
+      title: "Тёмная ночь",
+      url: "https://audio.jukehost.co.uk/59f08eb2-40b0-11f1-a012-fa163edb0845"
+    },
+    {
+      title: "Прекрасное далёко",
+      url: "https://audio.jukehost.co.uk/01a2b5f9-7fac-7031-817c-f65e4ae5561e"
+    },
+    {
+      title: "Кино — Кончится лето",
+      url: "https://audio.jukehost.co.uk/01a2b5f9-8994-7033-ab90-15dd3723f6b8"
+    }
+  ],
+  musicVolume: 0.05,
 
-  // Прямая ссылка на видео (для GMod x86-64 без кодек-фикса лучше .webm). Приоритетнее YouTube!
+  // Прямая ссылка на видео (.webm). Приоритетнее YouTube!
   videoUrl: "",
 
-  // ВНИМАНИЕ: YouTube ID всегда состоит ровно из 11 символов!
-  // Сейчас тут 10 символов ("ntDo0uyyBU"), поэтому экран сам откатится на слайдшоу images.
-  // Вставь полный 11-символьный ID — YouTube включится автоматически (с откатом на images при блокировке).
-  youtubeVideoId: "",
-  youtubeTimeout: 6, // секунд ожидания старта YouTube до отката на слайдшоу
+  // YouTube ID всегда ровно 11 символов (сейчас тут 10, поэтому экран безопасно крутит слайдшоу).
+  // Вставь 11-символьный ID — видео включится само с откатом на слайдшоу при блокировке.
+  youtubeVideoId: "ntDo0uyyBU",
+  youtubeTimeout: 6,
 
   images: [
     "https://i.imgur.com/7htXET4.png",
@@ -673,51 +771,143 @@ var CONFIG = {
 
   slideshowInterval: 8,
   overlayDarkness: 0.58,
+  enableParticles: true,
+  particleCount: 28,
 
   accentColor: "#6c8aff",
   accentColor2: "#a855f7",
 
-  // Короткие фразы/подсказки над прогресс-баром (оставь [] чтобы скрыть)
+  // Красивые названия карт (если карты нет в списке — выведется техническое имя)
+  mapNames: {
+    "rp_convergence_sector": "Сектор Конвергенции",
+    "rp_quasar_city": "Цитадель Квазара"
+  },
+
+  // Мини-памятка под карточкой Discord (оставь [] чтобы скрыть карточку)
+  rules: [
+    "Соблюдай субординацию и RP-атмосферу",
+    "Профессии выдаются через Whitelist",
+    "Правила и лор — в нашем Discord"
+  ],
+
+  // Советы, факты, радиоперехваты и шутеечки (перемешиваются колодой без повторов)
+  // type: 'tip' | 'rule' | 'radio' | 'fact' | 'joke'
   tips: [
-    "Рекомендуется ветка Garry's Mod x86-64 для стабильного FPS",
-    "Все правила, новости и обновления — в нашем Discord",
-    "Первая загрузка может занять пару минут, последующие пройдут быстрее"
+    { type: "tip",   tag: "Совет",         text: "Первая загрузка качает контент сервера — дальше входы будут заметно быстрее." },
+    { type: "tip",   tag: "Совет",         text: "Проверь рацию и микрофон до выхода на операцию — тишина в эфире иногда дороже патронов." },
+    { type: "tip",   tag: "Совет",         text: "Слушай командира подразделения: один слаженный отряд стоит трёх героев-одиночек." },
+    { type: "tip",   tag: "Совет",         text: "Если заметил баг или застрял в текстуре — зови администрацию и не стесняйся кидать репорт в Discord." },
+    { type: "rule",  tag: "Памятка",       text: "Не пытайся поменять профессию через F4 — Whitelist всё видит, всё помнит и тихо осуждает." },
+    { type: "rule",  tag: "Памятка",       text: "Уважай чужую игру: хороший отыгрыш запоминается дольше, чем случайный фраг." },
+    { type: "joke",  tag: "Юмор",          text: "Если вместо сослуживца бегает гигантский красный ERROR — не стреляй, он просто стесняется." },
+    { type: "joke",  tag: "Юмор",          text: "Физика Source не прощает резких движений рядом с пропами. Никогда. Вообще никогда." },
+    { type: "joke",  tag: "Юмор",          text: "Учись тормозить на абордажном крюке до того, как познакомишься лицом со стеной." },
+    { type: "joke",  tag: "Юмор",          text: "Помни: самая страшная аномалия на карте — это боец, который сказал «ща, я быстро проверю»." },
+    { type: "joke",  tag: "Юмор",          text: "90% поломок тактического плана начинаются со слов «а давайте я гранату в окно закину»." },
+    { type: "joke",  tag: "Юмор",          text: "Если экран загрузки играет «Кино», а полоска ползёт медленно — значит, всё идёт по плану." },
+    { type: "joke",  tag: "Юмор",          text: "Трогать чужой фиолетово-чёрный квадрат без контента запрещено уставом и здравым смыслом." },
+    { type: "joke",  tag: "Юмор",          text: "Опытный боец знает: дружественный огонь не бывает дружественным." },
+    { type: "radio", tag: "Радиоперехват", text: "«...повторяю, на секторе тихо. Подозрительно тихо. Всем проверить предохранители.»" },
+    { type: "radio", tag: "Радиоперехват", text: "«...база, приём! Сюда идёт новая смена, ставьте чайник и прячьте последний паёк.»" },
+    { type: "radio", tag: "Радиоперехват", text: "«...кто снова переключил частоту на старые кассеты?! Ладно, не выключай, норм трек.»" },
+    { type: "fact",  tag: "Факт",          text: "Твоя выданная профессия закрепляется за тобой автоматически и подхватывается при каждом заходе." }
   ],
   tipInterval: 7
 };
 
 /* ============================================================
-   УТИЛИТЫ (100% ES5 ДЛЯ СОВМЕСТИМОСТИ С AWESOMIUM И CHROMIUM)
+   ИНИЦИАЛИЗАЦИЯ ТЕМЫ, ЗАГОЛОВКА И ПАМЯТКИ
    ============================================================ */
-function setClass(el, cls, active) {
-  if (!el) return;
-  if (el.classList) {
-    if (active) el.classList.add(cls);
-    else el.classList.remove(cls);
-  } else {
-    var re = new RegExp('(^|\\s)' + cls + '(\\s|$)', 'g');
-    el.className = el.className.replace(re, ' ').replace(/^\s+|\s+$/g, '');
-    if (active) el.className += (el.className ? ' ' : '') + cls;
-  }
-}
+document.documentElement.style.setProperty('--accent', CONFIG.accentColor);
+document.documentElement.style.setProperty('--accent2', CONFIG.accentColor2);
+document.documentElement.style.setProperty('--overlay-darkness', String(CONFIG.overlayDarkness));
+document.getElementById('server-name').textContent = CONFIG.serverName;
 
-function getQueryParam(name) {
-  var q = window.location.search.substring(1);
-  if (!q) return null;
-  var pairs = q.split('&');
-  for (var i = 0; i < pairs.length; i++) {
-    var kv = pairs[i].split('=');
-    if (decodeURIComponent(kv[0]) === name) {
-      return kv.length > 1 ? decodeURIComponent(kv[1].replace(/\+/g, ' ')) : '';
-    }
+(function initRulesCard() {
+  const card = document.getElementById('rules-card');
+  const list = document.getElementById('rules-list');
+  if (!CONFIG.rules || CONFIG.rules.length === 0) {
+    card.style.display = 'none';
+    return;
   }
-  return null;
-}
+  CONFIG.rules.forEach(rule => {
+    const li = document.createElement('li');
+    li.textContent = rule;
+    list.appendChild(li);
+  });
+})();
 
 /* ============================================================
-   ЭТАПЫ ЗАГРУЗКИ И ПРОГРЕСС
+   ТАЙМЕР ЗАГРУЗКИ (00:00)
    ============================================================ */
-var STAGES = [
+const timerEl = document.getElementById('load-timer');
+const startTime = Date.now();
+const loadTimerId = setInterval(() => {
+  const sec = Math.floor((Date.now() - startTime) / 1000);
+  const mm = String(Math.floor(sec / 60)).padStart(2, '0');
+  const ss = String(sec % 60).padStart(2, '0');
+  timerEl.textContent = `${mm}:${ss}`;
+}, 1000);
+
+/* ============================================================
+   КОСМИЧЕСКАЯ ПЫЛЬ (ЛЁГКИЙ CANVAS)
+   ============================================================ */
+(function initParticles() {
+  const canvas = document.getElementById('particles-canvas');
+  if (!CONFIG.enableParticles || !canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  let w = 0;
+  let h = 0;
+  const resize = () => {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  };
+  resize();
+  window.addEventListener('resize', resize);
+
+  const count = CONFIG.particleCount || 28;
+  const particles = Array.from({ length: count }, (_, i) => ({
+    x: Math.random() * w,
+    y: Math.random() * h,
+    r: 0.9 + Math.random() * 1.9,
+    vx: (Math.random() - 0.5) * 0.22,
+    vy: -0.08 - Math.random() * 0.24,
+    alpha: 0.16 + Math.random() * 0.36,
+    phase: Math.random() * Math.PI * 2,
+    color: i % 3 === 0 ? CONFIG.accentColor2 : CONFIG.accentColor
+  }));
+
+  function tick() {
+    ctx.clearRect(0, 0, w, h);
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.phase += 0.012;
+
+      if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+      if (p.x < -10) p.x = w + 10;
+      if (p.x > w + 10) p.x = -10;
+
+      const glow = p.alpha * (0.72 + 0.28 * Math.sin(p.phase));
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.globalAlpha = glow;
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+
+/* ============================================================
+   ЭТАПЫ ЗАГРУЗКИ И ЧЕСТНЫЙ ПРОГРЕСС-БАР
+   ============================================================ */
+const STAGES = [
   'Подключение',
   'Карта',
   'Workshop',
@@ -726,11 +916,10 @@ var STAGES = [
   'Готово'
 ];
 
-// Базовый процент для каждого этапа — полоска живёт даже если все файлы уже скачаны
-var STAGE_BASE_PROGRESS = [8, 22, 42, 52, 88, 100];
+const STAGE_BASE_PROGRESS = [8, 22, 42, 52, 88, 100];
 
-// Порядок правил важен: "Workshop Complete" НЕ должен попадать в "Готово"!
-var STAGE_MATCHERS = [
+// Порядок важен: "Workshop Complete" ловится этапом Workshop, а не "Готово"
+const STAGE_MATCHERS = [
   [5, /client info sent|ready to play|fully connected|^ready$|готов/i],
   [2, /workshop complete|workshop|мастерск|mounting|extracting|getting addon|addon/i],
   [4, /starting lua|sending client info|initializing lua|\blua\b|script/i],
@@ -739,48 +928,49 @@ var STAGE_MATCHERS = [
   [0, /connect|join|retriev|подключ|server info/i]
 ];
 
-var stageIndex = 0;
-var currentProgress = 0;
-var totalFiles = 0;
-var stageEls = [];
-var stagesBox = document.getElementById('stages');
-var progressFillEl = document.getElementById('progress-fill');
-var progressPercentEl = document.getElementById('progress-percent');
-var progressFileEl = document.getElementById('progress-file');
-var progressFilesEl = document.getElementById('progress-files');
-var liveBadgeTextEl = document.getElementById('live-badge-text');
+let stageIndex = 0;
+let currentProgress = 0;
+let totalFiles = 0;
 
-for (var sIdx = 0; sIdx < STAGES.length; sIdx++) {
-  var stEl = document.createElement('div');
-  stEl.className = 'stage';
-  stEl.innerHTML = '<span class="dot"></span>' + STAGES[sIdx];
-  stagesBox.appendChild(stEl);
-  stageEls.push(stEl);
-}
+const stageEls = [];
+const stagesBox = document.getElementById('stages');
+const progressFillEl = document.getElementById('progress-fill');
+const progressPercentEl = document.getElementById('progress-percent');
+const progressFileEl = document.getElementById('progress-file');
+const progressFilesEl = document.getElementById('progress-files');
+const liveBadgeTextEl = document.getElementById('live-badge-text');
 
-function updateProgress(percent, forceExact) {
-  var num = parseFloat(percent);
-  if (isNaN(num)) return;
-  var p = Math.min(100, Math.max(0, Math.round(num)));
-  if (!forceExact && p < currentProgress) {
-    p = currentProgress;
-  }
+STAGES.forEach(label => {
+  const el = document.createElement('div');
+  el.className = 'stage';
+  el.innerHTML = `<span class="dot"></span>${label}`;
+  stagesBox.appendChild(el);
+  stageEls.push(el);
+});
+
+function updateProgress(percent, forceExact = false) {
+  const num = parseFloat(percent);
+  if (Number.isNaN(num)) return;
+  let p = Math.min(100, Math.max(0, Math.round(num)));
+  if (!forceExact && p < currentProgress) p = currentProgress;
+
   currentProgress = p;
-  progressFillEl.style.width = p + '%';
-  progressPercentEl.textContent = p + '%';
-  setClass(progressFillEl, 'has-progress', p > 0);
+  progressFillEl.style.width = `${p}%`;
+  progressPercentEl.textContent = `${p}%`;
+  progressFillEl.classList.toggle('has-progress', p > 0);
 }
 
 function renderStages() {
-  for (var i = 0; i < stageEls.length; i++) {
-    setClass(stageEls[i], 'done', i < stageIndex);
-    setClass(stageEls[i], 'active', i === stageIndex);
-  }
+  stageEls.forEach((el, i) => {
+    el.classList.toggle('done', i < stageIndex);
+    el.classList.toggle('active', i === stageIndex);
+  });
 }
 
 function markReady() {
-  setClass(document.body, 'is-ready', true);
+  document.body.classList.add('is-ready');
   liveBadgeTextEl.textContent = 'ГОТОВО К ИГРЕ';
+  clearInterval(loadTimerId);
   updateProgress(100, true);
 }
 
@@ -801,14 +991,10 @@ function setStage(i) {
 
 function detectStage(status) {
   if (!status) return;
-  for (var i = 0; i < STAGE_MATCHERS.length; i++) {
-    var idx = STAGE_MATCHERS[i][0];
-    var re = STAGE_MATCHERS[i][1];
+  for (const [idx, re] of STAGE_MATCHERS) {
     if (re.test(status)) {
       setStage(idx);
-      if (/workshop complete/i.test(status)) {
-        updateProgress(50);
-      }
+      if (/workshop complete/i.test(status)) updateProgress(50);
       break;
     }
   }
@@ -818,46 +1004,33 @@ renderStages();
 updateProgress(STAGE_BASE_PROGRESS[0]);
 
 /* ============================================================
-   ИНИЦИАЛИЗАЦИЯ ТЕМЫ И ЗАГОЛОВКА
+   ФОН: СЛАЙДШОУ (СРАЗУ) + ВИДЕО / YOUTUBE ПОВЕРХ ПРИ УСПЕХЕ
    ============================================================ */
-try {
-  document.documentElement.style.setProperty('--accent', CONFIG.accentColor);
-  document.documentElement.style.setProperty('--accent2', CONFIG.accentColor2);
-  document.documentElement.style.setProperty('--overlay-darkness', String(CONFIG.overlayDarkness));
-} catch (e) {}
-
-document.getElementById('server-name').textContent = CONFIG.serverName;
-
-/* ============================================================
-   ФОН: СЛАЙДШОУ ВСЕГДА КАК СТРАХОВКА + ПОВЕРХ ВИДЕО / YOUTUBE
-   ============================================================ */
-var slides = [];
-var currentSlide = 0;
-var slideshowTimer = null;
+const slides = [];
+let currentSlide = 0;
+let slideshowTimer = null;
 
 function startSlideshow() {
-  if (!CONFIG.images || CONFIG.images.length === 0) return;
-  if (slides.length > 0) return;
+  if (!CONFIG.images || CONFIG.images.length === 0 || slides.length > 0) return;
+  const container = document.getElementById('bg-container');
 
-  var container = document.getElementById('bg-container');
-  for (var i = 0; i < CONFIG.images.length; i++) {
-    var div = document.createElement('div');
+  CONFIG.images.forEach(url => {
+    const div = document.createElement('div');
     div.className = 'bg-slide';
-    div.style.backgroundImage = "url('" + CONFIG.images[i] + "')";
+    div.style.backgroundImage = `url('${url}')`;
     container.appendChild(div);
     slides.push(div);
-  }
+  });
 
-  // Небольшая задержка запускает Ken Burns зум уже на первом слайде
-  setTimeout(function() {
-    if (slides.length > 0) setClass(slides[0], 'active', true);
+  setTimeout(() => {
+    if (slides.length > 0) slides[0].classList.add('active');
   }, 60);
 
   if (slides.length > 1) {
-    slideshowTimer = setInterval(function() {
-      setClass(slides[currentSlide], 'active', false);
+    slideshowTimer = setInterval(() => {
+      slides[currentSlide].classList.remove('active');
       currentSlide = (currentSlide + 1) % slides.length;
-      setClass(slides[currentSlide], 'active', true);
+      slides[currentSlide].classList.add('active');
     }, CONFIG.slideshowInterval * 1000);
   }
 }
@@ -869,67 +1042,53 @@ function stopSlideshow() {
   }
 }
 
-// Слайдшоу стартует мгновенно, чтобы никогда не было пустого чёрного экрана
 startSlideshow();
 
 function initDirectVideo() {
-  var video = document.getElementById('bg-video');
-  var settled = false;
+  const video = document.getElementById('bg-video');
+  let settled = false;
 
-  var onFail = function() {
+  const onFail = () => {
     if (settled) return;
     settled = true;
     video.style.display = 'none';
     initYouTube();
   };
 
-  video.addEventListener('playing', function() {
+  video.addEventListener('playing', () => {
     if (settled) return;
     settled = true;
-    setClass(video, 'is-playing', true);
+    video.classList.add('is-playing');
     stopSlideshow();
   });
 
   video.addEventListener('error', onFail);
   video.src = CONFIG.videoUrl;
+  video.play().catch(onFail);
 
-  try {
-    var playPromise = video.play();
-    if (playPromise && typeof playPromise.catch === 'function') {
-      playPromise.catch(onFail);
-    }
-  } catch (e) {
-    onFail();
-  }
-
-  setTimeout(function() {
-    if (!settled) onFail();
-  }, 4500);
+  setTimeout(() => { if (!settled) onFail(); }, 4500);
 }
 
 function initYouTube() {
-  var vid = CONFIG.youtubeVideoId ? String(CONFIG.youtubeVideoId).replace(/^\s+|\s+$/g, '') : '';
-  // YouTube Video ID всегда ровно 11 допустимых символов
+  const vid = (CONFIG.youtubeVideoId || '').trim();
   if (!/^[a-zA-Z0-9_-]{11}$/.test(vid)) return;
 
-  var ytContainer = document.getElementById('yt-container');
-  var ytStarted = false;
-  var ytDead = false;
-  var ytFallbackTimer = null;
+  const ytContainer = document.getElementById('yt-container');
+  let ytStarted = false;
+  let ytDead = false;
+  let ytFallbackTimer = null;
 
-  function killYouTube() {
+  const killYouTube = () => {
     if (ytDead) return;
     ytDead = true;
-    if (ytFallbackTimer) clearTimeout(ytFallbackTimer);
-    if (ytContainer && ytContainer.parentNode) {
-      ytContainer.parentNode.removeChild(ytContainer);
-    }
-  }
+    clearTimeout(ytFallbackTimer);
+    ytContainer?.remove();
+  };
 
   ytContainer.style.display = 'block';
 
-  window.onYouTubeIframeAPIReady = function() {
-    if (ytDead || !window.YT || !window.YT.Player) return;
+  window.onYouTubeIframeAPIReady = () => {
+    if (ytDead || !window.YT?.Player) return;
     try {
       new window.YT.Player('yt-player', {
         videoId: vid,
@@ -947,42 +1106,37 @@ function initYouTube() {
           modestbranding: 1
         },
         events: {
-          onReady: function(ev) {
+          onReady: ev => {
             if (ytDead) return;
-            try {
-              ev.target.mute();
-              ev.target.playVideo();
-            } catch (e) {}
+            ev.target.mute();
+            ev.target.playVideo();
           },
-          onStateChange: function(ev) {
+          onStateChange: ev => {
             if (ytDead) return;
             if (ev.data === 1 && !ytStarted) {
               ytStarted = true;
-              if (ytFallbackTimer) clearTimeout(ytFallbackTimer);
-              setClass(ytContainer, 'is-playing', true);
+              clearTimeout(ytFallbackTimer);
+              ytContainer.classList.add('is-playing');
               stopSlideshow();
             } else if (ev.data === 0) {
-              try { ev.target.playVideo(); } catch (e) {}
+              ev.target.playVideo();
             }
           },
-          onError: function() {
-            killYouTube();
-          }
+          onError: killYouTube
         }
       });
-    } catch (e) {
+    } catch {
       killYouTube();
     }
   };
 
-  var tag = document.createElement('script');
+  const tag = document.createElement('script');
   tag.src = 'https://www.youtube.com/iframe_api';
   tag.async = true;
   tag.onerror = killYouTube;
   document.head.appendChild(tag);
 
-  // Если YouTube заблокирован или не стартовал вовремя — тихо убираем его, остаётся слайдшоу
-  ytFallbackTimer = setTimeout(function() {
+  ytFallbackTimer = setTimeout(() => {
     if (!ytStarted) killYouTube();
   }, (CONFIG.youtubeTimeout || 6) * 1000);
 }
@@ -994,73 +1148,159 @@ if (CONFIG.videoUrl) {
 }
 
 /* ============================================================
-   ПОДСКАЗКИ НАД ПРОГРЕСС-БАРОМ
+   СОВЕТЫ И ШУТЕЕЧКИ (ПЕРЕМЕШИВАНИЕ КОЛОДОЙ БЕЗ ПОВТОРОВ)
    ============================================================ */
 (function initTips() {
-  var tipEl = document.getElementById('tip-bar');
+  const barEl = document.getElementById('tip-bar');
+  const tagEl = document.getElementById('tip-tag');
+  const textEl = document.getElementById('tip-text');
+
   if (!CONFIG.tips || CONFIG.tips.length === 0) {
-    tipEl.style.display = 'none';
+    barEl.style.display = 'none';
     return;
   }
-  var tipIdx = Math.floor(Math.random() * CONFIG.tips.length);
-  tipEl.textContent = CONFIG.tips[tipIdx];
 
+  let deck = [];
+  let lastShown = null;
+
+  function refillDeck() {
+    deck = CONFIG.tips.slice();
+    for (let i = deck.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [deck[i], deck[j]] = [deck[j], deck[i]];
+    }
+    // Чтобы первая карта новой колоды не совпала с последней показанной
+    if (deck.length > 1 && deck[0] === lastShown) {
+      deck.push(deck.shift());
+    }
+  }
+
+  function showNextTip(immediate = false) {
+    if (deck.length === 0) refillDeck();
+    const item = deck.shift();
+    lastShown = item;
+
+    const apply = () => {
+      const type = item.type || 'tip';
+      tagEl.className = `tip-tag tag-${type}`;
+      tagEl.textContent = item.tag || 'Совет';
+      textEl.textContent = item.text;
+    };
+
+    if (immediate) {
+      apply();
+    } else {
+      barEl.classList.add('is-fading');
+      setTimeout(() => {
+        apply();
+        barEl.classList.remove('is-fading');
+      }, 400);
+    }
+  }
+
+  showNextTip(true);
   if (CONFIG.tips.length > 1) {
-    setInterval(function() {
-      setClass(tipEl, 'is-fading', true);
-      setTimeout(function() {
-        tipIdx = (tipIdx + 1) % CONFIG.tips.length;
-        tipEl.textContent = CONFIG.tips[tipIdx];
-        setClass(tipEl, 'is-fading', false);
-      }, 450);
-    }, (CONFIG.tipInterval || 7) * 1000);
+    setInterval(() => showNextTip(false), (CONFIG.tipInterval || 7) * 1000);
   }
 })();
 
 /* ============================================================
-   МУЗЫКА (С УЧЁТОМ ГРОМКОСТИ GMOD И ЧИСТЫМ СНЯТИЕМ СЛУШАТЕЛЕЙ)
+   ПЛЕЙЛИСТ (СЛУЧАЙНЫЙ СТАРТ + АВТОПЕРЕКЛЮЧЕНИЕ + ГРОМКОСТЬ GMOD)
    ============================================================ */
-var gmodVolumeMultiplier = 1;
-var bgAudio = document.getElementById('bg-music');
-var musicBadge = document.getElementById('music-badge');
+let gmodVolumeMultiplier = 1;
+const bgAudio = document.getElementById('bg-music');
+const musicBadge = document.getElementById('music-badge');
+const musicLabel = document.getElementById('music-label');
 
 function applyMusicVolume() {
   if (!bgAudio) return;
-  var vol = Math.max(0, Math.min(1, CONFIG.musicVolume * gmodVolumeMultiplier));
-  bgAudio.volume = vol;
+  bgAudio.volume = Math.max(0, Math.min(1, CONFIG.musicVolume * gmodVolumeMultiplier));
 }
 
-if (CONFIG.musicUrl) {
-  document.getElementById('music-label').textContent = CONFIG.musicLabel || 'Аудиопоток';
-  bgAudio.src = CONFIG.musicUrl;
-  applyMusicVolume();
+(function initPlaylist() {
+  const tracks = (CONFIG.playlist || []).filter(t => t && t.url);
+  if (tracks.length === 0) return;
 
-  var onPlaying = function() {
+  // Перемешиваем порядок треков для каждого захода
+  const queue = tracks.slice();
+  for (let i = queue.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [queue[i], queue[j]] = [queue[j], queue[i]];
+  }
+
+  let trackIdx = 0;
+  let consecutiveErrors = 0;
+
+  const tryPlay = () => {
     applyMusicVolume();
-    setClass(musicBadge, 'active', true);
-    document.removeEventListener('click', tryPlayMusic);
-    document.removeEventListener('keydown', tryPlayMusic);
+    bgAudio.play().catch(() => {});
   };
 
-  var tryPlayMusic = function() {
+  function loadTrack(idx, autoplay = true) {
+    trackIdx = (idx + queue.length) % queue.length;
+    const current = queue[trackIdx];
+    bgAudio.src = current.url;
+    musicLabel.textContent = current.title || 'Аудиопоток';
     applyMusicVolume();
-    try {
-      var p = bgAudio.play();
-      if (p && typeof p.catch === 'function') {
-        p.catch(function() {});
-      }
-    } catch (e) {}
-  };
+    if (autoplay) tryPlay();
+  }
 
   bgAudio.addEventListener('loadedmetadata', applyMusicVolume);
-  bgAudio.addEventListener('playing', onPlaying);
-  bgAudio.addEventListener('error', function() {
-    setClass(musicBadge, 'active', false);
+
+  bgAudio.addEventListener('playing', () => {
+    consecutiveErrors = 0;
+    applyMusicVolume();
+    musicBadge.classList.add('active');
+    document.removeEventListener('click', tryPlay);
+    document.removeEventListener('keydown', tryPlay);
   });
 
-  tryPlayMusic();
-  document.addEventListener('click', tryPlayMusic);
-  document.addEventListener('keydown', tryPlayMusic);
+  bgAudio.addEventListener('ended', () => {
+    loadTrack(trackIdx + 1, true);
+  });
+
+  bgAudio.addEventListener('error', () => {
+    consecutiveErrors++;
+    if (consecutiveErrors < queue.length) {
+      loadTrack(trackIdx + 1, true);
+    } else {
+      musicBadge.classList.remove('active');
+    }
+  });
+
+  // В браузере при тесте клик по бейджу переключает трек
+  musicBadge.addEventListener('click', e => {
+    e.stopPropagation();
+    loadTrack(trackIdx + 1, true);
+  });
+
+  loadTrack(0, true);
+  document.addEventListener('click', tryPlay);
+  document.addEventListener('keydown', tryPlay);
+})();
+
+/* ============================================================
+   STEAMID И КРАСИВОЕ НАЗВАНИЕ КАРТЫ
+   ============================================================ */
+function showSteamId(rawId) {
+  const sid = (rawId || '').toString().trim();
+  if (!sid || sid === '0' || sid === '%s') return;
+  const badge = document.getElementById('player-badge');
+  const text = document.getElementById('player-id-text');
+  text.textContent = sid;
+  badge.classList.add('active');
+}
+
+function formatMapLine(mapname, gamemodeNice, gamemode, maxplayers) {
+  const parts = [];
+  if (mapname) {
+    const pretty = CONFIG.mapNames?.[mapname];
+    parts.push(pretty ? `${pretty} (${mapname})` : mapname);
+  }
+  if (gamemodeNice || gamemode) parts.push(gamemodeNice || gamemode);
+  const slots = parseInt(maxplayers, 10);
+  if (!Number.isNaN(slots) && slots > 0) parts.push(`${slots} слотов`);
+  return parts.join('  •  ');
 }
 
 /* ============================================================
@@ -1071,17 +1311,13 @@ function GameDetails(servername, serverurl, mapname, maxplayers, steamid, gamemo
     document.getElementById('server-name').textContent = servername;
   }
 
-  var metaParts = [];
-  if (mapname) metaParts.push(mapname);
-  if (gamemodeNice || gamemode) metaParts.push(gamemodeNice || gamemode);
-  if (maxplayers && parseInt(maxplayers, 10) > 0) metaParts.push(maxplayers + ' слотов');
-  if (metaParts.length > 0) {
-    document.getElementById('map-name').textContent = metaParts.join('  •  ');
-  }
+  const line = formatMapLine(mapname, gamemodeNice, gamemode, maxplayers);
+  if (line) document.getElementById('map-name').textContent = line;
 
-  // Учитываем настройку громкости музыки из клиента GMod
-  var parsedVol = parseFloat(volume);
-  if (!isNaN(parsedVol) && parsedVol >= 0 && parsedVol <= 1) {
+  showSteamId(steamid);
+
+  const parsedVol = parseFloat(volume);
+  if (!Number.isNaN(parsedVol) && parsedVol >= 0 && parsedVol <= 1) {
     gmodVolumeMultiplier = parsedVol;
     applyMusicVolume();
   }
@@ -1100,70 +1336,64 @@ function DownloadingFile(filename) {
 }
 
 function SetFilesTotal(total) {
-  var n = parseInt(total, 10) || 0;
-  if (n > totalFiles) {
-    totalFiles = n;
-  }
+  const n = parseInt(total, 10) || 0;
+  if (n > totalFiles) totalFiles = n;
 }
 
 function SetFilesNeeded(needed) {
-  var need = parseInt(needed, 10);
-  if (isNaN(need) || need < 0) need = 0;
-
-  if (need > totalFiles) {
-    totalFiles = need;
-  }
+  let need = parseInt(needed, 10);
+  if (Number.isNaN(need) || need < 0) need = 0;
+  if (need > totalFiles) totalFiles = need;
 
   if (totalFiles > 0) {
-    var done = Math.max(0, totalFiles - need);
-    progressFilesEl.textContent = done + ' / ' + totalFiles;
-    if (done > 0) {
-      setStage(3);
-    }
-    // Плавно ведём полоску внутри диапазона загрузки файлов (45% -> 86%)
-    var filePercent = 45 + (done / totalFiles) * 41;
+    const done = Math.max(0, totalFiles - need);
+    progressFilesEl.textContent = `${done} / ${totalFiles}`;
+    if (done > 0) setStage(3);
+    const filePercent = 45 + (done / totalFiles) * 41;
     updateProgress(filePercent);
   }
 }
 
 /* ============================================================
-   ДЕМО-РЕЖИМ (?demo=1 в адресной строке браузера)
+   ДЕМО-РЕЖИМ И URL-ПАРАМЕТРЫ (?demo=1)
    ============================================================ */
 (function initDemo() {
-  var s = getQueryParam('s');
-  var m = getQueryParam('m');
-  var l = getQueryParam('l');
-  if (s) document.getElementById('server-name').textContent = s;
-  if (m) document.getElementById('map-name').textContent = m;
-  if (l !== null && l !== '') updateProgress(parseFloat(l), true);
+  const params = new URLSearchParams(window.location.search);
+  const s = params.get('s');
+  const m = params.get('m');
+  const l = params.get('l');
+  const sid = params.get('steamid');
 
-  if (getQueryParam('demo')) {
-    var S = function(ms, fn) { setTimeout(fn, ms); };
-    var files = [
+  if (s) document.getElementById('server-name').textContent = s;
+  if (m) document.getElementById('map-name').textContent = formatMapLine(m);
+  if (l !== null && l !== '') updateProgress(parseFloat(l), true);
+  if (sid) showSteamId(sid);
+
+  if (params.get('demo')) {
+    const S = (ms, fn) => setTimeout(fn, ms);
+    const files = [
       'materials/quasar/wall_dark.vtf',
       'models/quasar/trooper_gear.mdl',
       'sound/quasar/ambient_wind.wav',
       'materials/quasar/floor_concrete.vtf'
     ];
 
-    S(600,  function() { GameDetails(CONFIG.serverName, '', 'rp_convergence_sector', 64, 0, 'darkrp', 1, 'ru', 'MilitaryRP'); });
-    S(1400, function() { SetStatusChanged('Loading world...'); });
-    S(2400, function() { SetStatusChanged('Mounting Addons...'); SetFilesTotal(8); SetFilesNeeded(8); });
-    S(3400, function() { SetStatusChanged('Workshop Complete'); });
+    S(600,  () => GameDetails(CONFIG.serverName, '', 'rp_convergence_sector', 64, '76561198012345678', 'darkrp', 1, 'ru', 'MilitaryRP'));
+    S(1400, () => SetStatusChanged('Loading world...'));
+    S(2400, () => { SetStatusChanged('Mounting Addons...'); SetFilesTotal(8); SetFilesNeeded(8); });
+    S(3400, () => SetStatusChanged('Workshop Complete'));
 
-    for (var i = 0; i < files.length; i++) {
-      (function(idx) {
-        S(4200 + idx * 1000, function() {
-          SetStatusChanged('Downloading files...');
-          DownloadingFile(files[idx]);
-          SetFilesNeeded(8 - (idx + 1) * 2);
-        });
-      })(i);
-    }
+    files.forEach((f, i) => {
+      S(4200 + i * 1000, () => {
+        SetStatusChanged('Downloading files...');
+        DownloadingFile(f);
+        SetFilesNeeded(8 - (i + 1) * 2);
+      });
+    });
 
-    S(8600, function() { SetStatusChanged('Starting Lua...'); });
-    S(9800, function() { SetStatusChanged('Sending client info...'); });
-    S(11000, function() { SetStatusChanged('Client info sent!'); });
+    S(8600,  () => SetStatusChanged('Starting Lua...'));
+    S(9800,  () => SetStatusChanged('Sending client info...'));
+    S(11000, () => SetStatusChanged('Client info sent!'));
   }
 })();
 </script>
